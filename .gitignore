@@ -1,0 +1,16 @@
+.env
+certs/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+
+# misc
+.DS_Store
+*.pem
+
+### VS Code ###
+.vscode/
