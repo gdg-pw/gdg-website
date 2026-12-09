@@ -1,0 +1,127 @@
+# API - GDG
+
+Dokumentacja endpointów
+
+## Spis endpointów
+
+| Metoda | Ścieżka                  | Opis                                 |
+|--------|--------------------------|--------------------------------------|
+| GET    | `/api/leaderboards/list` | Lista użytkowników dla leaderboardsa |
+| GET    | `/api/profiles/:id`      | Szczegóły użytkownika                |
+| GET    | `/api/badges`            | Lista wszystkich odznak              |
+| GET    | `/api/badges/:id`        | Szczegóły jednej odznaki             |
+
+---
+
+## `GET /api/leaderboards/list`
+
+Lista użytkowników dla leaderboarda.
+
+Badge z różnymi levelami mają różne pliki SVG.
+Badges zwraca nam URL do katalogu ze wszystkimi plikami svg dla danego badgea (ze wszystkimi levlami)
+i potem doklejamy current_level (np. static/svg/badge/2.svg, dla current_level=2). Na tą chwile załóżmy same svg.
+
+```json
+[
+  {
+    "id": "uuid",
+    "name": "Arek",
+    "surname": "Wołk",
+    "section": "development",
+    "role": "member",
+    "status": "active",
+    "badges": [
+      {
+        "id": "uuid",
+        "name": "Hackathon Hero",
+        "color": "#4285F4",
+        "assets_url": "static/svg/badge/",
+        "current_level": 2,
+        "max_level": 5,
+        "created_at": "2026-03-10T09:30:00Z",
+        "updated_at": "2026-03-10T09:30:00Z"
+      }
+    ]
+  }
+]
+```
+
+---
+
+## `GET /api/profiles/:id`
+
+Szczegóły profilu.
+
+```json
+{
+  "id": "uuid",
+  "name": "Jan",
+  "surname": "Kowalski",
+  "section": "development",
+  "role": "AI",
+  "status": "member",
+  "biogram": "Biogram",
+  "createdAt": "2026-01-15T10:00:00Z",
+  "badges": [
+    {
+      "id": "uuid",
+      "name": "Hackathon Hero",
+      "description": "Weź udział w hackathonach",
+      "color": "#4285F4",
+      "svgPath": "/badges/hackathon.svg",
+      "currentSteps": 2,
+      "maxSteps": 5,
+      "created_at": "2026-03-10T09:30:00Z",
+      "updatedAt": "2026-03-10T09:30:00Z"
+    }
+  ]
+}
+```
+
+**Błąd:** `404`
+
+```json
+{ "error": "User not found" }
+```
+
+---
+
+## `GET /api/badges`
+
+Katalog wszystkich odznak.
+
+```json
+[
+  {
+    "id": "uuid",
+    "name": "Hackathon Hero",
+    "description": "Weź udział w hackathonach",
+    "color": "#4285F4",
+    "svgPath": "/badges/hackathon.svg",
+    "maxSteps": 5
+  }
+]
+```
+
+---
+
+## `GET /api/badges/:id`
+
+Szegóły odznaki.
+
+```json
+{
+  "id": "uuid",
+  "name": "Hackathon Hero",
+  "description": "Weź udział w hackathonach",
+  "color": "#4285F4",
+  "svgPath": "/badges/hackathon.svg",
+  "maxSteps": 5
+}
+```
+
+**Błąd:** `404`
+
+```json
+{ "error": "Badge not found" }
+```
