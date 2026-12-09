@@ -15,9 +15,9 @@ public interface ProfileRepository extends JpaRepository<Profile, String> {
 
     List<Profile> findAllByOrderByJoinDateAsc();
 
-    @Query("SELECT p FROM Profile p ORDER BY SIZE(p.badges) DESC")
+    @Query("SELECT p FROM Profile p LEFT JOIN p.badges b GROUP BY p ORDER BY COUNT(b) DESC")
     List<Profile> findByBadgesCountDesc();
 
-    @Query("SELECT p FROM Profile p ORDER BY SIZE(p.badges) ASC")
+    @Query("SELECT p FROM Profile p LEFT JOIN p.badges b GROUP BY p ORDER BY COUNT(b) ASC")
     List<Profile> findByBadgesCountAsc();
 }
