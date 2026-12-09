@@ -1,12 +1,9 @@
 package pl.gdgpw.backend.badge;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
-import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,13 +12,19 @@ import java.util.UUID;
 @RequestMapping("/badges")
 public class BadgeController {
 
+    private final BadgeService badgeService;
+
+    public BadgeController(BadgeService badgeService) {
+        this.badgeService = badgeService;
+    }
+
     @GetMapping
     public List<BadgeDto> getAllBadges() {
-        return List.of();
+        return badgeService.getAll();
     }
 
     @GetMapping("/{id}")
-    public BadgeDto getBadge(@PathVariable UUID id) {
-        throw new NotFoundException("Badge not found");
+    public BadgeDto getBadgeById(@PathVariable UUID id) {
+        return badgeService.getById(id);
     }
 }
