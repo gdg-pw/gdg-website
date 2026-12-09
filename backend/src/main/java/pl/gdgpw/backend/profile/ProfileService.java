@@ -1,6 +1,7 @@
 package pl.gdgpw.backend.profile;
 
 import org.springframework.stereotype.Service;
+import pl.gdgpw.backend.badge.Badge;
 import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class ProfileService {
     public ProfileDto getById(UUID id) {
         return profileRepository.findById(id)
                 .map(this::toDto)
-                .orElseThrow((() -> new NotFoundException("Profile not found")));
+                .orElseThrow(() -> new NotFoundException("Profile not found"));
     }
 
     private ProfileDto toDto(Profile profile) {
@@ -37,7 +38,28 @@ public class ProfileService {
                 profile.getStatus(),
                 profile.getBiogram(),
                 profile.getCreatedAt(),
-                profile.getBadges()
+                toProfileBadgeDtos(profile)
+        );
+    }
+
+    private List<ProfileBadgeDto> toProfileBadgeDtos(Profile profile) {
+        return profile.getBadges().stream()
+                .map(this::toProfileBadgeDto)
+                .toList();
+    }
+
+    private ProfileBadgeDto toProfileBadgeDto(ProfileBadge pb) {
+        Badge b = pb.getBadge();
+        return new ProfileBadgeDto(
+                b.getId(),
+                b.getName(),
+                b.getDescription(),
+                b.getColor(),
+                b.getSvgPath(),
+                pb.getCurrentSteps(),
+                b.getMaxSteps(),
+                pb.getCreatedAt(),
+                pb.getUpdatedAt()
         );
     }
 
@@ -51,7 +73,7 @@ public class ProfileService {
     public ProfileShortDto getShortById(UUID id) {
         return profileRepository.findById(id)
                 .map(this::toShortDto)
-                .orElseThrow((() -> new NotFoundException("Profile not found")));
+                .orElseThrow(() -> new NotFoundException("Profile not found"));
     }
 
     private ProfileShortDto toShortDto(Profile profile) {
@@ -62,7 +84,7 @@ public class ProfileService {
                 profile.getSection(),
                 profile.getRole(),
                 profile.getStatus(),
-                profile.getBadges()
+                toProfileBadgeDtos(profile)
         );
     }
 }

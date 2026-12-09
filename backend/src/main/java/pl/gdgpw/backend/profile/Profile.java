@@ -1,15 +1,14 @@
 package pl.gdgpw.backend.profile;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 @Entity
+@Table(name = "profiles")
 public class Profile {
 
     @Id
@@ -36,11 +35,12 @@ public class Profile {
 
     private Instant createdAt;
 
-    private List<ProfileBadge> badges;
+    @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL)
+    private List<ProfileBadge> badges = new ArrayList<>();
 
     protected Profile() {}
 
-    public Profile(String name, String surname, String section, String role, String status, String biogram, ProfileBadge badges) {
+    public Profile(String name, String surname, String section, String role, String status, String biogram) {
         this.name = name;
         this.surname = surname;
         this.section = section;
@@ -48,7 +48,6 @@ public class Profile {
         this.status = status;
         this.biogram = biogram;
         this.createdAt = Instant.now();
-        this.badges = List.of(badges);
     }
 
     public UUID getId() {return id;}

@@ -1,33 +1,48 @@
 package pl.gdgpw.backend.profile;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import pl.gdgpw.backend.badge.Badge;
 
 import java.time.Instant;
-import java.util.UUID;
 
 @Entity
+@Table(name = "user_badges")
 public class ProfileBadge {
-    @Id
-    @GeneratedValue
-    private UUID id;
-    private String name;
-    private String description;
-    private String color;
-    private String svgPath;
+
+    @EmbeddedId
+    private ProfileBadgeId id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("profileId")
+    @JoinColumn(name = "profile_id")
+    private Profile profile;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("badgeId")
+    @JoinColumn(name = "badge_id")
+    private Badge badge;
+
+    @Column(name = "cur_steps", nullable = false)
     private int currentSteps;
-    private int maxSteps;
+
     private Instant createdAt;
     private Instant updatedAt;
 
-    public UUID getId() {return id;}
-    public String getName() {return name;}
-    public String getDescription() {return description;}
-    public String getColor() {return color;}
-    public String getSvgPath() {return svgPath;}
+    protected ProfileBadge() {}
+
+    public ProfileBadge(Profile profile, Badge badge, int currentSteps) {
+        this.profile = profile;
+        this.badge = badge;
+        this.id = new ProfileBadgeId(profile.getId(), badge.getId());
+        this.currentSteps = currentSteps;
+        this.createdAt = Instant.now();
+        this.updatedAt = this.createdAt;
+    }
+
+    public ProfileBadgeId getId() {return id;}
+    public Profile getProfile() {return profile;}
+    public Badge getBadge() {return badge;}
     public int getCurrentSteps() {return currentSteps;}
-    public int getMaxSteps() {return maxSteps;}
     public Instant getCreatedAt() {return createdAt;}
     public Instant getUpdatedAt() {return updatedAt;}
 }
