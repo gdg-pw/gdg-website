@@ -1,61 +1,41 @@
 package pl.gdgpw.backend;
 
-import org.springframework.jdbc.core.JdbcTemplate;
+import jakarta.persistence.EntityManager;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Repository
+@Transactional(readOnly = true)
 public class DatabaseSorted {
-    private JdbcTemplate jdbcTemplate;
 
-    public DatabaseSorted(JdbcTemplate jd) {
-        this.jdbcTemplate = jd;
-    }
+    private final EntityManager entityManager;
 
-    private List<Profile> sqlResultToProfiles(String sql) {
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-            Profile w = new Profile();
-            w.id = rs.getString("id");
-            w.bio = rs.getString("bio");
-            w.joinDate = rs.getDate("join_date").toLocalDate();
-            w.status = rs.getString("status");
-            w.team = rs.getString("team");
-            return w;
-        });
-    }
-
-    private List<Badge> sqlResultToBadges(String sql) {
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-            Badge w = new Badge();
-            w.id = rs.getString("id");
-            w.description = rs.getString("description");
-            w.maxLevel = rs.getInt("max_level");
-            w.name = rs.getString("name");
-            return w;
-        });
+    public DatabaseSorted(EntityManager entityManager) {
+        this.entityManager = entityManager;
     }
 
     public List<Profile> getByTeams() {
         return getByTeams(true);
     }
 
-    public List<Profile> getByTeams(boolean desc)
-    {
-        String sql = "SELECT *" +
-                "     FROM profiles" +
-                "     ORDER BY profiles.team " + (desc ? "DESC" : "ASC");
-        return sqlResultToProfiles(sql);
+    public List<Profile> getByTeams(boolean desc) {
+        return entityManager.createQuery(
+                "SELECT p FROM Profile p ORDER BY p.team " + direction(desc),
+                Profile.class
+        ).getResultList();
     }
 
     public List<Profile> getByJoinedDate() {
         return getByJoinedDate(true);
     }
 
-    public List<Profile> getByJoinedDate(boolean desc)
-    {
-        String sql = "SELECT *" +
-                "     FROM profiles" +
-                "     ORDER BY profiles.join_date " + (desc ? "DESC" : "ASC");
-        return sqlResultToProfiles(sql);
+    public List<Profile> getByJoinedDate(boolean desc) {
+        return entityManager.createQuery(
+                "SELECT p FROM Profile p ORDER BY p.joinDate " + direction(desc),
+                Profile.class
+        ).getResultList();
     }
 
     public List<Profile> getByBadgesCount() {
@@ -63,22 +43,28 @@ public class DatabaseSorted {
     }
 
     public List<Profile> getByBadgesCount(boolean desc) {
-        String sql = "SELECT profiles.*, COUNT(join_table.badge_id) as count" +
-                "     FROM profiles" +
-                "     LEFT JOIN join_table ON profiles.id = join_table.profile_id" +
-                "     GROUP BY profiles.id" +
-                "     ORDER BY count " + (desc ? "DESC" : "ASC");
-        return sqlResultToProfiles(sql);
+        return entityManager.createQuery(
+                "SELECT p FROM Profile p ORDER BY SIZE(p.badges) " + direction(desc),
+                Profile.class
+        ).getResultList();
     }
 
-    public List<Badge> getBadgesByProfile(Profile profile) { return getBadgesByProfile(profile, true); }
+    public List<Badge> getBadgesByProfile(Profile profile) {
+        return getBadgesByProfile(profile, true);
+    }
 
+    @SuppressWarnings("unchecked")
     public List<Badge> getBadgesByProfile(Profile profile, boolean desc) {
-        String sql = "SELECT badges.*, join_table.profile_id, join_table.date_updated" +
-                "     FROM badges" +
-                "     LEFT JOIN join_table ON badges.id = join_table.badge_id" +
-                "     WHERE join_table.profile_id = " + profile.id +
-                "     ORDER BY join_table.date_updated " + (desc ? "DESC" : "ASC");
-        return sqlResultToBadges(sql);
+        return entityManager.createNativeQuery(
+                "SELECT b.* FROM badges b " +
+                        "JOIN join_table jt ON b.id = jt.badge_id " +
+                        "WHERE jt.profile_id = :profileId " +
+                        "ORDER BY jt.date_updated " + direction(desc),
+                Badge.class
+        ).setParameter("profileId", profile.getId()).getResultList();
+    }
+
+    private static String direction(boolean desc) {
+        return desc ? "DESC" : "ASC";
     }
 }
