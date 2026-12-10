@@ -21,14 +21,12 @@ public class ProfileController {
 
     @GetMapping
     public List<ProfileDto> getAllProfiles() {
-        // return profileService.getAll();
-        throw new NotFoundException("Profiles not found");
+        return profileService.getAll();
     }
 
 
     @GetMapping("/{id}")
     public ProfileDto getProfileById(@PathVariable int id) {
-        // return profileService.getById(id);
-        throw new NotFoundException("Profile not found");
+        return profileService.getById(id);
         }
 }
