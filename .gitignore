@@ -14,7 +14,3 @@ out/
 
 ### VS Code ###
 .vscode/
-
-### Cache Gradle ###
-.gradle/
-build/
