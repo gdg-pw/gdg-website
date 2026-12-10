@@ -4,10 +4,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/badges")
@@ -21,13 +19,11 @@ public class BadgeController {
 
     @GetMapping
     public List<BadgeDto> getAllBadges() {
-        // return badgeService.getAll();
-        throw new NotFoundException("Profiles not found");
+        return badgeService.getAll();
     }
 
     @GetMapping("/{id}")
-    public BadgeDto getBadgeById(@PathVariable UUID id) {
-        // return badgeService.getById(id);
-        throw new NotFoundException("Profiles not found");
+    public BadgeDto getBadgeById(@PathVariable int id) {
+        return badgeService.getById(id);
     }
 }

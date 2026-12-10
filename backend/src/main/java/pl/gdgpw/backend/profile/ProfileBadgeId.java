@@ -9,18 +9,18 @@ import java.util.UUID;
 @Embeddable
 public class ProfileBadgeId implements Serializable {
 
-    private UUID profileId;
-    private UUID badgeId;
+    private int profileId;
+    private int badgeId;
 
     protected ProfileBadgeId() {}
 
-    public ProfileBadgeId(UUID profileId, UUID badgeId) {
+    public ProfileBadgeId(int profileId, int badgeId) {
         this.profileId = profileId;
         this.badgeId = badgeId;
     }
 
-    public UUID getProfileId() {return profileId;}
-    public UUID getBadgeId() {return badgeId;}
+    public int getProfileId() {return profileId;}
+    public int getBadgeId() {return badgeId;}
 
     @Override
     public boolean equals(Object o) {
