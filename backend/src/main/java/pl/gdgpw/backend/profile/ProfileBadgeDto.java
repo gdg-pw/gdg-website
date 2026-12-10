@@ -1,7 +1,6 @@
 package pl.gdgpw.backend.profile;
 
-import java.time.Instant;
-import java.util.UUID;
+import java.time.LocalDate;
 
-public record ProfileBadgeDto(UUID id, String name, String description, String color, String svgPath, int currentSteps, int maxSteps, Instant createdAt, Instant updatedAt) {
+public record ProfileBadgeDto(int id, String name, String description, String color, String svgPath, int currentLevel, int maxLevel, LocalDate createdAt, LocalDate updatedAt) {
 }

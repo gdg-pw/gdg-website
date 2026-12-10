@@ -26,7 +26,7 @@ public class BadgeController {
     }
 
     @GetMapping("/{id}")
-    public BadgeDto getBadgeById(@PathVariable UUID id) {
+    public BadgeDto getBadgeById(@PathVariable int id) {
         // return badgeService.getById(id);
         throw new NotFoundException("Profiles not found");
     }

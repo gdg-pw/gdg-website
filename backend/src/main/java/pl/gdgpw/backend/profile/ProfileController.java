@@ -27,7 +27,7 @@ public class ProfileController {
 
 
     @GetMapping("/{id}")
-    public ProfileDto getProfileById(@PathVariable UUID id) {
+    public ProfileDto getProfileById(@PathVariable int id) {
         // return profileService.getById(id);
         throw new NotFoundException("Profile not found");
         }
