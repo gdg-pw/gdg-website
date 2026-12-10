@@ -1,26 +1,262 @@
 @import "tailwindcss";
 
+/*
+  Color tokens, divided into 3 layers:
+  1. palette - raw colors, internal only
+  2. semantic - what a color is for (background, border, ...)
+  3. component - one token per component part
+
+  Usage: tokens from 2. and 3. are only usable in components. Light / dark changes
+  automatically
+*/
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ====== 1. GDG palette ====== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gdg-blue-700: #2359c5;
+  --gdg-blue-500: #4285f4;
+  --gdg-blue-300: #57cbff;
+  --gdg-blue-50: #e2eff3;
+  --gdg-red-700: #c52a28;
+  --gdg-red-500: #e74639;
+  --gdg-pink-300: #ff7db0;
+  --gdg-pink-50: #f2e6e6;
+  --gdg-yellow-700: #e69100;
+  --gdg-yellow-500: #fbbc04;
+  --gdg-yellow-300: #ffd527;
+  --gdg-yellow-50: #f2efe0;
+  --gdg-green-700: #25824b;
+  --gdg-green-500: #34a853;
+  --gdg-green-300: #5cde6d;
+  --gdg-green-50: #eaf1ea;
+  --gdg-gray-900: #3a3f43;
+  --gdg-gray-700: #5f6468;
+  --gdg-gray-500: #807f85;
+  --gdg-gray-200: #e8eaed;
+  --gdg-white: #ffffff;
+  --gdg-black: #000000;
+
+  --gdg-gray-400: #a9adb3;
+  --gdg-gray-450: #a2a4ab;
+  --gdg-gray-300: #c9ccd1;
+  --gdg-gray-50: #f4f5f7;
+
+  --gdg-dark-100: #34363c;
+  --gdg-dark-200: #2a2c31;
+  --gdg-dark-300: #232428;
+  --gdg-dark-400: #1f2024;
+  --gdg-dark-500: #1a1b1e;
+  --gdg-dark-600: #16171a;
+  --gdg-dark-700: #0b0b0d;
 }
 
+/* ====== 2a. Semantic light ====== */
+:root,
+[data-theme="light"] {
+  --background: var(--gdg-yellow-50);
+  --foreground: var(--gdg-gray-900);
+
+  --card: var(--gdg-white);
+
+  --muted: var(--gdg-gray-200);
+  --muted-foreground: var(--gdg-gray-700);
+
+  --border: var(--gdg-gray-300);
+  --border-strong: var(--gdg-gray-500);
+
+  /* main action (like buttons or active switches) */
+  --action: var(--gdg-blue-700);
+  --action-foreground: var(--gdg-white);
+  --focus-ring: var(--gdg-blue-700);
+
+  --pixel-shadow: rgb(from var(--gdg-gray-900) r g b / 0.16);
+  --pixel-shadow-strong: rgb(from var(--gdg-gray-900) r g b / 0.22);
+
+  --section-development: var(--gdg-red-700);
+  --section-marketing: var(--gdg-yellow-700);
+  --section-management: var(--gdg-blue-700);
+
+  --logo-red: var(--gdg-red-700);
+  --logo-yellow: var(--gdg-yellow-700);
+  --logo-blue: var(--gdg-blue-700);
+  --logo-green: var(--gdg-green-700);
+
+  /* numbers for first 3 places */
+  --rank-first-number: var(--gdg-yellow-500);
+  --rank-second-number: var(--gdg-gray-500);
+  --rank-third-number: var(--gdg-yellow-700);
+
+  --corgi-silhouette: #e4ddc4;
+  --dot-grid: #e2dcc6;
+  --sparkles: var(--gdg-gray-500);
+}
+
+/* ====== 2b. Semantic dark ====== */
+[data-theme="dark"] {
+  --background: var(--gdg-dark-600);
+  --foreground: var(--gdg-white);
+
+  --card: var(--gdg-dark-400);
+
+  --muted: var(--gdg-dark-200);
+  --muted-foreground: var(--gdg-gray-450);
+
+  --border: var(--gdg-dark-100);
+  --border-strong: var(--gdg-gray-700);
+
+  --action: var(--gdg-blue-700);
+  --action-foreground: var(--gdg-white);
+  --focus-ring: var(--gdg-blue-500);
+
+  --pixel-shadow: var(--gdg-dark-700);
+  --pixel-shadow-strong: var(--gdg-dark-700);
+
+  --section-development: var(--gdg-red-500);
+  --section-marketing: var(--gdg-yellow-500);
+  --section-management: var(--gdg-blue-500);
+
+  --logo-red: var(--gdg-red-700);
+  --logo-yellow: var(--gdg-yellow-700);
+  --logo-blue: var(--gdg-blue-700);
+  --logo-green: var(--gdg-green-500);
+
+  --rank-first-number: var(--gdg-yellow-500);
+  --rank-second-number: var(--gdg-gray-200);
+  --rank-third-number: var(--gdg-yellow-700);
+
+  --corgi-silhouette: #222327;
+  --dot-grid: #222428;
+  --sparkles: var(--gdg-gray-200);
+}
+
+/* ====== 3. Component ====== */
+:root,
+[data-theme] {
+  /* backgrounds */
+  --selected-item: var(--muted);
+  --member-avatar: var(--muted);
+  --badge-overflow-button: var(--muted);
+  --search-shortcut-key: var(--muted);
+  --sort-direction-label: var(--muted);
+  --mobile-menu-button: var(--muted);
+  --table-header: var(--muted);
+  --table-row-alternate: var(--gdg-gray-50);
+  --popup-header: var(--muted);
+  --popup-badge-icon: var(--gdg-gray-50);
+
+  --component-outline: var(--border);
+  --component-pixel-shadow: var(--pixel-shadow);
+  --popup-outline: var(--border-strong);
+  --popup-pixel-shadow: var(--pixel-shadow-strong);
+  --toolbar-divider: var(--border);
+  --table-row-divider: var(--muted);
+
+  --toolbar-subtitle: var(--muted-foreground);
+
+  --search-focus: var(--focus-ring);
+
+  --scrollbar-thumb: var(--gdg-gray-400);
+
+  --theme-switch-track-off: var(--muted);
+  --theme-switch-track-on: var(--action);
+  --theme-switch-outline-off: var(--border-strong);
+  --theme-switch-outline-on: var(--focus-ring);
+  --theme-switch-knob-off: var(--foreground);
+  --theme-switch-knob-icon-off: var(--card);
+  --theme-switch-knob-on: var(--gdg-white);
+  --theme-switch-knob-icon-on: var(--action);
+}
+
+/* Component tokens which dark values != their semantic ones */
+[data-theme="dark"] {
+  --table-header: var(--gdg-dark-500);
+  --table-row-alternate: var(--gdg-dark-300);
+  --popup-header: var(--gdg-dark-500);
+  --popup-badge-icon: var(--muted);
+  --toolbar-divider: var(--gdg-dark-200);
+  --toolbar-subtitle: var(--gdg-gray-200);
+  --scrollbar-thumb: var(--gdg-gray-700);
+  --theme-switch-outline-off: var(--border);
+}
+
+/* Expose to tailwind */
 @theme inline {
+  /* Fonts loaded by next/font in layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  /* Pixel font for headings, names and numbers. */
+  --font-pixel: var(--font-jersey-15);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-focus-ring: var(--focus-ring);
+  --color-pixel-shadow: var(--pixel-shadow);
+  --color-pixel-shadow-strong: var(--pixel-shadow-strong);
+
+  --color-section-development: var(--section-development);
+  --color-section-marketing: var(--section-marketing);
+  --color-section-management: var(--section-management);
+  --color-logo-red: var(--logo-red);
+  --color-logo-yellow: var(--logo-yellow);
+  --color-logo-blue: var(--logo-blue);
+  --color-logo-green: var(--logo-green);
+  --color-rank-first-number: var(--rank-first-number);
+  --color-rank-second-number: var(--rank-second-number);
+  --color-rank-third-number: var(--rank-third-number);
+  --color-corgi-silhouette: var(--corgi-silhouette);
+  --color-dot-grid: var(--dot-grid);
+  --color-sparkles: var(--sparkles);
+
+  --color-selected-item: var(--selected-item);
+  --color-member-avatar: var(--member-avatar);
+  --color-badge-overflow-button: var(--badge-overflow-button);
+  --color-search-shortcut-key: var(--search-shortcut-key);
+  --color-sort-direction-label: var(--sort-direction-label);
+  --color-mobile-menu-button: var(--mobile-menu-button);
+  --color-table-header: var(--table-header);
+  --color-table-row-alternate: var(--table-row-alternate);
+  --color-popup-header: var(--popup-header);
+  --color-popup-badge-icon: var(--popup-badge-icon);
+  --color-component-outline: var(--component-outline);
+  --color-component-pixel-shadow: var(--component-pixel-shadow);
+  --color-popup-outline: var(--popup-outline);
+  --color-popup-pixel-shadow: var(--popup-pixel-shadow);
+  --color-toolbar-divider: var(--toolbar-divider);
+  --color-table-row-divider: var(--table-row-divider);
+  --color-toolbar-subtitle: var(--toolbar-subtitle);
+  --color-search-focus: var(--search-focus);
+  --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-theme-switch-track-off: var(--theme-switch-track-off);
+  --color-theme-switch-track-on: var(--theme-switch-track-on);
+  --color-theme-switch-outline-off: var(--theme-switch-outline-off);
+  --color-theme-switch-outline-on: var(--theme-switch-outline-on);
+  --color-theme-switch-knob-off: var(--theme-switch-knob-off);
+  --color-theme-switch-knob-icon-off: var(--theme-switch-knob-icon-off);
+  --color-theme-switch-knob-on: var(--theme-switch-knob-on);
+  --color-theme-switch-knob-icon-on: var(--theme-switch-knob-icon-on);
+
+  --color-white: var(--gdg-white);
+  --color-black: var(--gdg-black);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Tell the browser you're using light/dark theme */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
