@@ -30,7 +30,7 @@ public class ProfileBadge {
     @Setter
     private Badge badge;
 
-    @Column(name = "cur_steps", nullable = false)
+    @Column(name = "cur_steps")
     @Getter
     @Setter
     private int currentSteps;
