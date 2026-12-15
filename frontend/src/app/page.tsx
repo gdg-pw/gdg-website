@@ -1,69 +1,64 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { Leaderboard } from '@/components/leaderboard/Leaderboard';
+import { useLeaderboard } from '@/hooks/useLeaderboard';
+import type { UserProfile } from '@/types';
+
+const MOCK_USERS: UserProfile[] = [
+  {
+    id: '1',
+    firstName: 'Anna',
+    lastName: 'Kowalska',
+    section: 'Development',
+    role: 'Lead',
+    badges: [
+      { id: 'b1', name: 'Hackathon Hero', iconName: 'trophy', tone: 'yellow', currentLevel: 5, maxLevel: 5 },
+      { id: 'b2', name: 'Frontend Star', iconName: 'star', tone: 'blue', currentLevel: 3, maxLevel: 5 },
+      { id: 'b3', name: 'Team Leader', iconName: 'crown', tone: 'red', currentLevel: 4, maxLevel: 5 },
+      { id: 'b4', name: 'Fast Learner', iconName: 'zap', tone: 'green', currentLevel: 3, maxLevel: 5 },
+      { id: 'b5', name: 'Code Reviewer', iconName: 'code', tone: 'blue-light', currentLevel: 4, maxLevel: 5 },
+      { id: 'b6', name: 'Community Love', iconName: 'heart', tone: 'pink', currentLevel: 2, maxLevel: 5 },
+      { id: 'b7', name: 'Event DJ', iconName: 'music', tone: 'pink', currentLevel: 3, maxLevel: 5 },
+    ],
+  },
+  {
+    id: '2',
+    firstName: 'Jan',
+    lastName: 'Nowak',
+    section: 'Management',
+    role: 'Przewodniczący',
+    badges: [
+      { id: 'b1', name: 'Organizer', iconName: 'trophy', tone: 'yellow', currentLevel: 4, maxLevel: 5 },
+      { id: 'b2', name: 'Strategist', iconName: 'star', tone: 'blue', currentLevel: 2, maxLevel: 5 },
+      { id: 'b3', name: 'Crown', iconName: 'crown', tone: 'red', currentLevel: 5, maxLevel: 5 },
+      { id: 'b4', name: 'Community', iconName: 'heart', tone: 'pink', currentLevel: 3, maxLevel: 5 },
+      { id: 'b5', name: 'Energy', iconName: 'zap', tone: 'green', currentLevel: 2, maxLevel: 5 },
+      { id: 'b6', name: 'Speaker', iconName: 'code', tone: 'blue-light', currentLevel: 1, maxLevel: 5 },
+    ],
+  },
+  {
+    id: '3',
+    firstName: 'Zofia',
+    lastName: 'Wiśniewska',
+    section: 'Marketing',
+    role: 'Członek',
+    badges: [
+      { id: 'b1', name: 'Campaign Pro', iconName: 'trophy', tone: 'yellow', currentLevel: 3, maxLevel: 5 },
+      { id: 'b2', name: 'Social Star', iconName: 'star', tone: 'blue', currentLevel: 3, maxLevel: 5 },
+      { id: 'b3', name: 'Brand Love', iconName: 'heart', tone: 'pink', currentLevel: 3, maxLevel: 5 },
+      { id: 'b4', name: 'Viral', iconName: 'zap', tone: 'green', currentLevel: 4, maxLevel: 5 },
+      { id: 'b5', name: 'Web Content', iconName: 'code', tone: 'blue-light', currentLevel: 2, maxLevel: 5 },
+      { id: 'b6', name: 'Audio', iconName: 'music', tone: 'pink', currentLevel: 3, maxLevel: 5 },
+    ],
+  },
+];
+
+export default function HomePage() {
+  const leaderboardState = useLeaderboard(MOCK_USERS);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="px-4 py-10">
+      <Leaderboard {...leaderboardState} />
+    </main>
   );
 }
