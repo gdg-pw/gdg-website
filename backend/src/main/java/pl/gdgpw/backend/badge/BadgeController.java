@@ -1,5 +1,6 @@
 package pl.gdgpw.backend.badge;
 
+import java.util.UUID;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,7 +24,7 @@ public class BadgeController {
     }
 
     @GetMapping("/{id}")
-    public BadgeDto getBadgeById(@PathVariable int id) {
+    public BadgeDto getBadgeById(@PathVariable UUID id) {
         return badgeService.getById(id);
     }
 }

@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 import pl.gdgpw.backend.badge.Badge;
 
-import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
@@ -41,15 +40,15 @@ public class ProfileBadge {
     @Getter
     private LocalDate updatedAt;
 
-    protected ProfileBadge() {}
+    protected ProfileBadge() {
+    }
 
-    public ProfileBadge(Profile profile, Badge badge, int currentSteps) {
+    public ProfileBadge(Profile profile, Badge badge, int currentSteps, LocalDate createdAt) {
         this.profile = profile;
         this.badge = badge;
         this.id = new ProfileBadgeId(profile.getId(), badge.getId());
         this.currentSteps = currentSteps;
-        this.createdAt = LocalDate.now();
-        this.updatedAt = this.createdAt;
+        this.createdAt = createdAt;
+        this.updatedAt = createdAt;
     }
-
 }

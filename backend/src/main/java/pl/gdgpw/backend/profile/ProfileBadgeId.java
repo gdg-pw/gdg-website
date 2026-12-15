@@ -1,26 +1,32 @@
 package pl.gdgpw.backend.profile;
 
+import java.util.UUID;
 import jakarta.persistence.Embeddable;
 
 import java.io.Serializable;
 import java.util.Objects;
-import java.util.UUID;
 
 @Embeddable
 public class ProfileBadgeId implements Serializable {
 
-    private int profileId;
-    private int badgeId;
+    private UUID profileId;
+    private UUID badgeId;
 
-    protected ProfileBadgeId() {}
+    protected ProfileBadgeId() {
+    }
 
-    public ProfileBadgeId(int profileId, int badgeId) {
+    public ProfileBadgeId(UUID profileId, UUID badgeId) {
         this.profileId = profileId;
         this.badgeId = badgeId;
     }
 
-    public int getProfileId() {return profileId;}
-    public int getBadgeId() {return badgeId;}
+    public UUID getProfileId() {
+        return profileId;
+    }
+
+    public UUID getBadgeId() {
+        return badgeId;
+    }
 
     @Override
     public boolean equals(Object o) {

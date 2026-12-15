@@ -7,6 +7,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Table(name = "profiles")
@@ -14,8 +15,8 @@ public class Profile {
 
     @Id
     @Getter
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     @Setter
     @Getter
@@ -53,15 +54,16 @@ public class Profile {
     @Getter
     private List<ProfileBadge> badges = new ArrayList<>();
 
-    protected Profile() {}
+    protected Profile() {
+    }
 
-    public Profile(String name, String surname, String section, String role, String status, String bio) {
+    public Profile(String name, String surname, String section, String role, String status, String bio, LocalDate joinDate) {
         this.name = name;
         this.surname = surname;
         this.section = section;
         this.role = role;
         this.status = status;
         this.bio = bio;
-        this.joinDate = LocalDate.now();
+        this.joinDate = joinDate;
     }
 }
