@@ -52,8 +52,8 @@ function mapBadgeIcon(svgPath: string): BadgeIconName {
 function mapApiUserToProfile(dto: ApiUserSummaryDto): UserProfile {
   return {
     id: dto.id,
-    firstName: dto.name,
-    lastName: dto.surname,
+    name: dto.name,
+    surname: dto.surname,
     section: mapSection(dto.section),
     role: dto.role,
     badges: dto.badges.map((badge) => ({
@@ -61,8 +61,8 @@ function mapApiUserToProfile(dto: ApiUserSummaryDto): UserProfile {
       name: badge.name,
       iconName: mapBadgeIcon(badge.svgPath),
       tone: mapBadgeTone(badge.color),
-      currentLevel: badge.currentSteps,
-      maxLevel: badge.maxSteps,
+      currentSteps: badge.currentSteps,
+      maxSteps: badge.maxSteps,
     })),
   };
 }

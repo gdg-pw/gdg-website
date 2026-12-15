@@ -53,12 +53,12 @@ export function LeaderboardRow({ user, rank }: LeaderboardRowProps) {
 
       <div className="flex min-w-0 items-center gap-3.5">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gdg-border bg-gdg-panel text-xs font-semibold tracking-wider text-gdg-light">
-          {getInitials(user.firstName, user.lastName)}
+          {getInitials(user.name, user.surname)}
         </div>
 
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-gdg-white">
-            {user.firstName} {user.lastName}
+            {user.name} {user.surname}
           </p>
           <div className="mt-0.5 flex items-center gap-1.5 text-xs text-gdg-muted">
             <span
@@ -76,8 +76,8 @@ export function LeaderboardRow({ user, rank }: LeaderboardRowProps) {
             name={badge.name}
             iconName={badge.iconName}
             tone={badge.tone}
-            currentLevel={badge.currentLevel}
-            maxLevel={badge.maxLevel}
+            currentLevel={badge.currentSteps}
+            maxLevel={badge.maxSteps}
           />
         ))}
 

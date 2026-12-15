@@ -68,10 +68,10 @@ export function filterAndSortUsers(
   const filteredUsers =
     normalizedQuery.length >= MIN_SEARCH_CHARACTERS
       ? rankedUsers.filter(({ user }) => {
-          const fullName = `${user.firstName} ${user.lastName}`.toLowerCase();
+          const fullName = `${user.name} ${user.surname}`.toLowerCase();
           return (
-            user.firstName.toLowerCase().includes(normalizedQuery) ||
-            user.lastName.toLowerCase().includes(normalizedQuery) ||
+            user.name.toLowerCase().includes(normalizedQuery) ||
+            user.surname.toLowerCase().includes(normalizedQuery) ||
             fullName.includes(normalizedQuery)
           );
         })
@@ -84,13 +84,13 @@ export function filterAndSortUsers(
       case 'rank-desc':
         return secondEntry.rank - firstEntry.rank;
       case 'alpha-asc':
-        return `${firstEntry.user.firstName} ${firstEntry.user.lastName}`.localeCompare(
-          `${secondEntry.user.firstName} ${secondEntry.user.lastName}`,
+        return `${firstEntry.user.name} ${firstEntry.user.surname}`.localeCompare(
+          `${secondEntry.user.name} ${secondEntry.user.surname}`,
           'pl'
         );
       case 'alpha-desc':
-        return `${secondEntry.user.firstName} ${secondEntry.user.lastName}`.localeCompare(
-          `${firstEntry.user.firstName} ${firstEntry.user.lastName}`,
+        return `${secondEntry.user.name} ${secondEntry.user.surname}`.localeCompare(
+          `${firstEntry.user.name} ${firstEntry.user.surname}`,
           'pl'
         );
     }

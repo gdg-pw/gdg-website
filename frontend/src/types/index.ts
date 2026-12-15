@@ -24,14 +24,14 @@ export interface Badge {
   name: string;
   iconName: BadgeIconName;
   tone: BadgeTone;
-  currentLevel: number;
-  maxLevel: number;
+  currentSteps: number;
+  maxSteps: number;    
 }
 
 export interface UserProfile {
   id: string;
-  firstName: string;
-  lastName: string;
+  name: string;     
+  surname: string;    
   avatarUrl?: string;
   section: SectionType;
   role: string;
