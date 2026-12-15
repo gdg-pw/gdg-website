@@ -1,0 +1,29 @@
+package pl.gdgpw.backend.badge;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/badges")
+public class BadgeController {
+
+    private final BadgeService badgeService;
+
+    public BadgeController(BadgeService badgeService) {
+        this.badgeService = badgeService;
+    }
+
+    @GetMapping
+    public List<BadgeDto> getAllBadges() {
+        return badgeService.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public BadgeDto getBadgeById(@PathVariable int id) {
+        return badgeService.getById(id);
+    }
+}
