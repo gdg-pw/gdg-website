@@ -18,25 +18,26 @@ public class ProfileBadge {
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("profileId")
     @JoinColumn(name = "profile_id")
-    @Getter
     @Setter
+    @Getter
     private Profile profile;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId("badgeId")
     @JoinColumn(name = "badge_id")
-    @Getter
     @Setter
+    @Getter
     private Badge badge;
 
     @Column(name = "cur_steps", nullable = false)
-    @Getter
     @Setter
+    @Getter
     private int currentSteps;
 
     @Getter
     private LocalDate createdAt;
 
+    @Setter
     @Getter
     private LocalDate updatedAt;
 

@@ -1,10 +1,10 @@
 package pl.gdgpw.backend.badge;
 
-import java.util.UUID;
 import org.springframework.stereotype.Service;
 import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class BadgeService {
