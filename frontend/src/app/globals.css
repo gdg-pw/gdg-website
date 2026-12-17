@@ -14,18 +14,18 @@
 
 /* ====== 1. GDG palette ====== */
 :root {
-  --gdg-blue-700: #2359c5;
-  --gdg-blue-500: #4285f4;
-  --gdg-blue-300: #57cbff;
-  --gdg-blue-50: #e2eff3;
+  --action-700: #2359c5;
+  --action-500: #4285f4;
+  --action-300: #57cbff;
+  --action-50: #e2eff3;
   --gdg-red-700: #c52a28;
   --gdg-red-500: #e74639;
   --gdg-pink-300: #ff7db0;
   --gdg-pink-50: #f2e6e6;
-  --gdg-yellow-700: #e69100;
-  --gdg-yellow-500: #fbbc04;
-  --gdg-yellow-300: #ffd527;
-  --gdg-yellow-50: #f2efe0;
+  --logo-yellow-700: #e69100;
+  --logo-yellow-500: #fbbc04;
+  --logo-yellow-300: #ffd527;
+  --logo-yellow-50: #f2efe0;
   --gdg-green-700: #25824b;
   --gdg-green-500: #34a853;
   --gdg-green-300: #5cde6d;
@@ -54,7 +54,7 @@
 /* ====== 2a. Semantic light ====== */
 :root,
 [data-theme="light"] {
-  --background: var(--gdg-yellow-50);
+  --background: var(--logo-yellow-50);
   --foreground: var(--gdg-gray-900);
 
   --card: var(--gdg-white);
@@ -66,26 +66,26 @@
   --border-strong: var(--gdg-gray-500);
 
   /* main action (like buttons or active switches) */
-  --action: var(--gdg-blue-700);
+  --action: var(--action-700);
   --action-foreground: var(--gdg-white);
-  --focus-ring: var(--gdg-blue-700);
+  --focus-ring: var(--action-700);
 
   --pixel-shadow: rgb(from var(--gdg-gray-900) r g b / 0.16);
   --pixel-shadow-strong: rgb(from var(--gdg-gray-900) r g b / 0.22);
 
   --section-development: var(--gdg-red-700);
-  --section-marketing: var(--gdg-yellow-700);
-  --section-management: var(--gdg-blue-700);
+  --section-marketing: var(--logo-yellow-700);
+  --section-management: var(--action-700);
 
   --logo-red: var(--gdg-red-700);
-  --logo-yellow: var(--gdg-yellow-700);
-  --logo-blue: var(--gdg-blue-700);
+  --logo-yellow: var(--logo-yellow-700);
+  --logo-blue: var(--action-700);
   --logo-green: var(--gdg-green-700);
 
   /* numbers for first 3 places */
-  --rank-first-number: var(--gdg-yellow-500);
+  --rank-first-number: var(--logo-yellow-500);
   --rank-second-number: var(--gdg-gray-500);
-  --rank-third-number: var(--gdg-yellow-700);
+  --rank-third-number: var(--logo-yellow-700);
 
   --corgi-silhouette: #e4ddc4;
   --dot-grid: #e2dcc6;
@@ -105,25 +105,25 @@
   --border: var(--gdg-dark-100);
   --border-strong: var(--gdg-gray-700);
 
-  --action: var(--gdg-blue-700);
+  --action: var(--action-700);
   --action-foreground: var(--gdg-white);
-  --focus-ring: var(--gdg-blue-500);
+  --focus-ring: var(--action-500);
 
   --pixel-shadow: var(--gdg-dark-700);
   --pixel-shadow-strong: var(--gdg-dark-700);
 
   --section-development: var(--gdg-red-500);
-  --section-marketing: var(--gdg-yellow-500);
-  --section-management: var(--gdg-blue-500);
+  --section-marketing: var(--logo-yellow-500);
+  --section-management: var(--action-500);
 
   --logo-red: var(--gdg-red-700);
-  --logo-yellow: var(--gdg-yellow-700);
-  --logo-blue: var(--gdg-blue-700);
+  --logo-yellow: var(--logo-yellow-700);
+  --logo-blue: var(--action-700);
   --logo-green: var(--gdg-green-500);
 
-  --rank-first-number: var(--gdg-yellow-500);
+  --rank-first-number: var(--logo-yellow-500);
   --rank-second-number: var(--gdg-gray-200);
-  --rank-third-number: var(--gdg-yellow-700);
+  --rank-third-number: var(--logo-yellow-700);
 
   --corgi-silhouette: #222327;
   --dot-grid: #222428;
