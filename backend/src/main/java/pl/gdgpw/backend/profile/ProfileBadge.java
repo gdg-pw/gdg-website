@@ -13,6 +13,7 @@ public class ProfileBadge {
 
     @EmbeddedId
     @Getter
+    @Column(nullable = false)
     private ProfileBadgeId id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -35,10 +36,12 @@ public class ProfileBadge {
     private int currentSteps;
 
     @Getter
+    @Column(nullable = false)
     private LocalDate createdAt;
 
     @Setter
     @Getter
+    @Column(nullable = false)
     private LocalDate updatedAt;
 
     protected ProfileBadge() {

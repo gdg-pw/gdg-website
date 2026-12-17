@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -30,5 +29,4 @@ public class ProfileService {
     public ProfileShortDto getLeaderboardProfileById(UUID id) {
         return profileRepository.findById(id).map(profileDtoMapper::toLeaderboardProfileDto).orElseThrow(() -> new NotFoundException("Profile not found"));
     }
-
 }

@@ -23,30 +23,28 @@ public class Profile {
     @Column(nullable = false)
     private String name;
 
-    @Setter
-    @Getter
-    private String surname;
-
-    @Setter
-    @Getter
     @Column(nullable = false)
     private String section;
 
-    @Setter
-    @Getter
-    @Column(nullable = false)
-    private String role;
+    public Section getSection() {
+        return Section.valueOf(this.section);
+    }
+
+    public void setSection(Section section) {
+        this.section = section.value;
+    }
 
     @Setter
     @Getter
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String status;
 
     @Setter
     @Getter
-    private String bio;
+    @Column(nullable = true)
+    private String biography;
 
-    @Column(name = "join_date")
+    @Column(name = "join_date", nullable = false)
     @Getter
     private LocalDate joinDate;
 
@@ -59,9 +57,7 @@ public class Profile {
 
     public Profile(String name, String surname, String section, String role, String status, String bio, LocalDate joinDate) {
         this.name = name;
-        this.surname = surname;
-        this.section = section;
-        this.role = role;
+        this.section = section.value;
         this.status = status;
         this.bio = bio;
         this.joinDate = joinDate;
