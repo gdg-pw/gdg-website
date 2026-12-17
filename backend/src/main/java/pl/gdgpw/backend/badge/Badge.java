@@ -12,9 +12,10 @@ public class Badge {
 
     @Id
     @Getter
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
+    @Column(nullable = false)
     @Setter
     @Getter
     private String name;
@@ -31,12 +32,13 @@ public class Badge {
     @Getter
     private String svgPath;
 
-    @Column(name = "max_level")
+    @Column(name = "max_level", nullable = false)
     @Setter
     @Getter
     private int maxLevel;
 
-    protected Badge() {}
+    protected Badge() {
+    }
 
     public Badge(String name, String description, String color, String svgPath, int maxLevel) {
         this.name = name;

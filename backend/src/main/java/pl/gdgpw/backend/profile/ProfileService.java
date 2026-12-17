@@ -1,85 +1,32 @@
 package pl.gdgpw.backend.profile;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import pl.gdgpw.backend.badge.Badge;
 import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ProfileService {
     private final ProfileRepository profileRepository;
-
-    public ProfileService(ProfileRepository profileRepository) {
-        this.profileRepository = profileRepository;
-    }
+    private final ProfileDtoMapper profileDtoMapper;
 
     // Full profile fetching
-    public List<ProfileDto> getAll() {
-        return profileRepository.findAll().stream()
-                .map(this::toDto)
-                .toList();
+    public List<ProfileDto> getAllProfiles() {
+        return profileRepository.findAll().stream().map(profileDtoMapper::toProfileDto).toList();
     }
 
-    public ProfileDto getById(int id) {
-        return profileRepository.findById(id)
-                .map(this::toDto)
-                .orElseThrow(() -> new NotFoundException("Profile not found"));
-    }
-
-    private ProfileDto toDto(Profile profile) {
-        return new ProfileDto(
-                profile.getId(),
-                profile.getName(),
-                profile.getSection(),
-                profile.getStatus(),
-                profile.getBiography(),
-                profile.getJoinDate(),
-                toProfileBadgeDtos(profile)
-        );
-    }
-
-    private List<ProfileBadgeDto> toProfileBadgeDtos(Profile profile) {
-        return profile.getBadges().stream()
-                .map(this::toProfileBadgeDto)
-                .toList();
-    }
-
-    private ProfileBadgeDto toProfileBadgeDto(ProfileBadge pb) {
-        Badge b = pb.getBadge();
-        return new ProfileBadgeDto(
-                b.getId(),
-                b.getName(),
-                b.getDescription(),
-                b.getColor(),
-                b.getSvgPath(),
-                pb.getCurrentSteps(),
-                b.getMaxLevel(),
-                pb.getCreatedAt(),
-                pb.getUpdatedAt()
-        );
+    public ProfileDto getProfileById(UUID id) {
+        return profileRepository.findById(id).map(profileDtoMapper::toProfileDto).orElseThrow(() -> new NotFoundException("Profile not found"));
     }
 
     // Leaderboard format fetching (less info)
-    public List<ProfileShortDto> getShortAll() {
-        return profileRepository.findAll().stream()
-                .map(this::toShortDto)
-                .toList();
+    public List<ProfileShortDto> getAllLeaderboardProfiles() {
+        return profileRepository.findAll().stream().map(profileDtoMapper::toLeaderboardProfileDto).toList();
     }
 
-    public ProfileShortDto getShortById(int id) {
-        return profileRepository.findById(id)
-                .map(this::toShortDto)
-                .orElseThrow(() -> new NotFoundException("Profile not found"));
-    }
-
-    private ProfileShortDto toShortDto(Profile profile) {
-        return new ProfileShortDto(
-                profile.getId(),
-                profile.getName(),
-                profile.getSection(),
-                profile.getStatus(),
-                toProfileBadgeDtos(profile)
-        );
+    public ProfileShortDto getLeaderboardProfileById(UUID id) {
+        return profileRepository.findById(id).map(profileDtoMapper::toLeaderboardProfileDto).orElseThrow(() -> new NotFoundException("Profile not found"));
     }
 }
