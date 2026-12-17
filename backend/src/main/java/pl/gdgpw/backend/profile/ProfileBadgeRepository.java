@@ -9,6 +9,6 @@ import java.util.UUID;
 
 public interface ProfileBadgeRepository extends JpaRepository<ProfileBadge, ProfileBadgeId> {
     @Modifying
-    @Query("delete from ProfileBadge pb where pb.badge.id = :badgeId")
+    @Query("DELETE FROM ProfileBadge pb WHERE pb.badge.id = :badgeId")
     void deleteAllProfileBadgesByBadgeId(@Param("badgeId") UUID badgeId);
 }

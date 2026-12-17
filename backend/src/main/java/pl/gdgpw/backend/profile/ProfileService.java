@@ -1,20 +1,17 @@
 package pl.gdgpw.backend.profile;
 
-import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class ProfileService {
     private final ProfileRepository profileRepository;
     private final ProfileDtoMapper profileDtoMapper;
-
-    public ProfileService(ProfileRepository profileRepository, ProfileDtoMapper profileDtoMapper) {
-        this.profileRepository = profileRepository;
-        this.profileDtoMapper = profileDtoMapper;
-    }
 
     // Full profile fetching
     public List<ProfileDto> getAllProfiles() {

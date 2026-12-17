@@ -1,5 +1,6 @@
 package pl.gdgpw.backend.admin;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.gdgpw.backend.badge.*;
@@ -15,6 +16,7 @@ import java.util.UUID;
 // TODO add sorting before returning Entities from DB in all services!
 // TODO change currentSteps to currentLevel
 @Service
+@RequiredArgsConstructor
 public class AdminDBService {
 
     private final BadgeRepository badgeRepository;
@@ -27,28 +29,6 @@ public class AdminDBService {
     private final ProfileBadgeDtoMapper profileBadgeDtoMapper;
     private final ProfileBadgeEntityMapper profileBadgeEntityMapper;
     private final Clock clock;
-
-    public AdminDBService(BadgeRepository badgeRepository,
-            BadgeDtoMapper badgeDtoMapper,
-            BadgeEntityMapper badgeEntityMapper,
-            ProfileRepository profileRepository,
-            ProfileDtoMapper profileDtoMapper,
-            ProfileEntityMapper profileEntityMapper,
-            ProfileBadgeRepository profileBadgeRepository,
-            ProfileBadgeDtoMapper profileBadgeDtoMapper,
-            ProfileBadgeEntityMapper profileBadgeEntityMapper,
-            Clock clock) {
-        this.badgeRepository = badgeRepository;
-        this.badgeDtoMapper = badgeDtoMapper;
-        this.badgeEntityMapper = badgeEntityMapper;
-        this.profileRepository = profileRepository;
-        this.profileDtoMapper = profileDtoMapper;
-        this.profileEntityMapper = profileEntityMapper;
-        this.profileBadgeRepository = profileBadgeRepository;
-        this.profileBadgeDtoMapper = profileBadgeDtoMapper;
-        this.profileBadgeEntityMapper = profileBadgeEntityMapper;
-        this.clock = clock;
-    }
 
     // Do we allow multiple badges of the same details (name, etc)?
     public BadgeDto saveBadge(BadgeRequest badgeRequest) {

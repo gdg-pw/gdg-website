@@ -1,9 +1,10 @@
 package pl.gdgpw.backend.badge;
 
-import java.util.UUID;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.UUID;
 
 @Entity
 @Table(name = "badges")
@@ -14,6 +15,7 @@ public class Badge {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Column(nullable = false)
     @Setter
     @Getter
     private String name;
@@ -30,7 +32,7 @@ public class Badge {
     @Getter
     private String svgPath;
 
-    @Column(name = "max_level")
+    @Column(name = "max_level", nullable = false)
     @Setter
     @Getter
     private int maxLevel;

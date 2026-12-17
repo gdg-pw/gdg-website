@@ -1,4 +1,12 @@
 package pl.gdgpw.backend.admin;
 
-public record ProfileRequest(String name, String surname, String section, String role, String status, String bio) {
+import jakarta.validation.constraints.NotBlank;
+
+public record ProfileRequest(
+        @NotBlank String name,
+        String surname,
+        @NotBlank String section,
+        @NotBlank String role,
+        @NotBlank String status,
+        String bio) {
 }

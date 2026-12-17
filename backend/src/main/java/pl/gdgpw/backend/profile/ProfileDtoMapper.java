@@ -1,16 +1,14 @@
 package pl.gdgpw.backend.profile;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
+@RequiredArgsConstructor
 public class ProfileDtoMapper {
     private final ProfileBadgeDtoMapper profileBadgeDtoMapper;
-
-    public ProfileDtoMapper(ProfileBadgeDtoMapper profileBadgeDtoMapper) {
-        this.profileBadgeDtoMapper = profileBadgeDtoMapper;
-    }
 
     public ProfileDto toProfileDto(Profile profile) {
         return new ProfileDto(

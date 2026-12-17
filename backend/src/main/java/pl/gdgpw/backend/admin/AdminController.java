@@ -1,5 +1,7 @@
 package pl.gdgpw.backend.admin;
 
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import pl.gdgpw.backend.badge.BadgeDto;
 import pl.gdgpw.backend.profile.ProfileBadgeDto;
@@ -10,24 +12,21 @@ import java.util.UUID;
 // DO NOT TOUCH ADMIN PANEL! IT WILL BE COMPLETED AFTER MERGING!
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/admin")
 public class AdminController {
 
     private final AdminDBService adminDBService;
 
-    public AdminController(AdminDBService adminDBService) {
-        this.adminDBService = adminDBService;
-    }
-
     // ADD AUTHORIZATION !!!
 
     @PostMapping("/badges")
-    public BadgeDto createBadge(@RequestBody BadgeRequest badgeRequest) {
+    public BadgeDto createBadge(@Valid @RequestBody BadgeRequest badgeRequest) {
         return adminDBService.saveBadge(badgeRequest);
     }
 
     @PutMapping("/badges/{badgeId}")
-    public BadgeDto modifyBadge(@PathVariable UUID badgeId, @RequestBody BadgeRequest badgeRequest) {
+    public BadgeDto modifyBadge(@PathVariable UUID badgeId, @Valid @RequestBody BadgeRequest badgeRequest) {
         return adminDBService.modifyBadge(badgeId, badgeRequest);
     }
 
@@ -37,12 +36,12 @@ public class AdminController {
     }
 
     @PostMapping("/profiles")
-    public ProfileDto createProfile(@RequestBody ProfileRequest profileRequest) {
+    public ProfileDto createProfile(@Valid @RequestBody ProfileRequest profileRequest) {
         return adminDBService.saveProfile(profileRequest);
     }
 
     @PutMapping("/profiles/{profileId}")
-    public ProfileDto modifyProfile(@PathVariable UUID profileId, @RequestBody ProfileRequest profileRequest) {
+    public ProfileDto modifyProfile(@PathVariable UUID profileId, @Valid @RequestBody ProfileRequest profileRequest) {
         return adminDBService.modifyProfile(profileId, profileRequest);
     }
 
@@ -52,12 +51,12 @@ public class AdminController {
     }
 
     @PostMapping("/profiles/{profileId}/badges")
-    public ProfileBadgeDto assignProfileBadge(@PathVariable UUID profileId, @RequestBody ProfileBadgeRequest profileBadgeRequest) {
+    public ProfileBadgeDto assignProfileBadge(@PathVariable UUID profileId, @Valid @RequestBody ProfileBadgeRequest profileBadgeRequest) {
         return adminDBService.assignProfileBadge(profileId, profileBadgeRequest);
     }
 
     @PatchMapping("/profiles/{profileId}/badges/{badgeId}")
-    public ProfileBadgeDto modifyProfileBadge(@PathVariable UUID profileId, @PathVariable UUID badgeId, @RequestBody ProfileBadgeRequest profileBadgeRequest) {
+    public ProfileBadgeDto modifyProfileBadge(@PathVariable UUID profileId, @PathVariable UUID badgeId, @Valid @RequestBody ProfileBadgeRequest profileBadgeRequest) {
         return adminDBService.modifyProfileBadge(profileId, badgeId, profileBadgeRequest);
     }
 
