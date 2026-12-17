@@ -1,64 +1,195 @@
-'use client';
+import { Leaderboard } from "@/components/leaderboard/Leaderboard";
+import type { UserProfile } from "@/types";
 
-import { Leaderboard } from '@/components/leaderboard/Leaderboard';
-import { useLeaderboard } from '@/hooks/useLeaderboard';
-import type { UserProfile } from '@/types';
-
-const MOCK_USERS: UserProfile[] = [
+const FALLBACK_USERS: UserProfile[] = [
   {
-    id: '1',
-    name: 'Anna',
-    surname: 'Kowalska',
-    section: 'Development',
-    role: 'Lead',
+    id: "1",
+    name: "Anna",
+    surname: "Kowalska",
+    section: "Development",
+    role: "Lead",
+    status: "active",
     badges: [
-      { id: 'b1', name: 'Hackathon Hero', iconName: 'trophy', tone: 'yellow', currentSteps: 5, maxSteps: 5 },
-      { id: 'b2', name: 'Frontend Star', iconName: 'star', tone: 'blue', currentSteps: 3, maxSteps: 5 },
-      { id: 'b3', name: 'Team Leader', iconName: 'crown', tone: 'red', currentSteps: 4, maxSteps: 5 },
-      { id: 'b4', name: 'Fast Learner', iconName: 'zap', tone: 'green', currentSteps: 3, maxSteps: 5 },
-      { id: 'b5', name: 'Code Reviewer', iconName: 'code', tone: 'blue-light', currentSteps: 4, maxSteps: 5 },
-      { id: 'b6', name: 'Community Love', iconName: 'heart', tone: 'pink', currentSteps: 2, maxSteps: 5 },
-      { id: 'b7', name: 'Event DJ', iconName: 'music', tone: 'pink', currentSteps: 3, maxSteps: 5 },
+      {
+        id: "b1",
+        name: "Hackathon Hero",
+        color: "yellow",
+        svgUrl: "/static/svg/badge/5.svg",
+        currentLevel: 5,
+        maxLevel: 5,
+      },
+      {
+        id: "b2",
+        name: "Frontend Star",
+        color: "blue",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
+      {
+        id: "b3",
+        name: "Team Leader",
+        color: "red",
+        svgUrl: "/static/svg/badge/4.svg",
+        currentLevel: 4,
+        maxLevel: 5,
+      },
+      {
+        id: "b4",
+        name: "Fast Learner",
+        color: "green",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
+      {
+        id: "b5",
+        name: "Code Reviewer",
+        color: "action",
+        svgUrl: "/static/svg/badge/4.svg",
+        currentLevel: 4,
+        maxLevel: 5,
+      },
+      {
+        id: "b6",
+        name: "Community Love",
+        color: "development",
+        svgUrl: "/static/svg/badge/2.svg",
+        currentLevel: 2,
+        maxLevel: 5,
+      },
+      {
+        id: "b7",
+        name: "Event DJ",
+        color: "marketing",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
     ],
   },
   {
-    id: '2',
-    name: 'Jan',
-    surname: 'Nowak',
-    section: 'Management',
-    role: 'Przewodniczący',
+    id: "2",
+    name: "Jan",
+    surname: "Nowak",
+    section: "Management",
+    role: "Przewodniczący",
+    status: "active",
     badges: [
-      { id: 'b1', name: 'Organizer', iconName: 'trophy', tone: 'yellow', currentSteps: 4, maxSteps: 5 },
-      { id: 'b2', name: 'Strategist', iconName: 'star', tone: 'blue', currentSteps: 2, maxSteps: 5 },
-      { id: 'b3', name: 'Crown', iconName: 'crown', tone: 'red', currentSteps: 5, maxSteps: 5 },
-      { id: 'b4', name: 'Community', iconName: 'heart', tone: 'pink', currentSteps: 3, maxSteps: 5 },
-      { id: 'b5', name: 'Energy', iconName: 'zap', tone: 'green', currentSteps: 2, maxSteps: 5 },
-      { id: 'b6', name: 'Speaker', iconName: 'code', tone: 'blue-light', currentSteps: 1, maxSteps: 5 },
+      {
+        id: "b1",
+        name: "Organizer",
+        color: "yellow",
+        svgUrl: "/static/svg/badge/4.svg",
+        currentLevel: 4,
+        maxLevel: 5,
+      },
+      {
+        id: "b2",
+        name: "Strategist",
+        color: "blue",
+        svgUrl: "/static/svg/badge/2.svg",
+        currentLevel: 2,
+        maxLevel: 5,
+      },
+      {
+        id: "b3",
+        name: "Crown",
+        color: "red",
+        svgUrl: "/static/svg/badge/5.svg",
+        currentLevel: 5,
+        maxLevel: 5,
+      },
+      {
+        id: "b4",
+        name: "Community",
+        color: "development",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
+      {
+        id: "b5",
+        name: "Energy",
+        color: "green",
+        svgUrl: "/static/svg/badge/2.svg",
+        currentLevel: 2,
+        maxLevel: 5,
+      },
+      {
+        id: "b6",
+        name: "Speaker",
+        color: "action",
+        svgUrl: "/static/svg/badge/1.svg",
+        currentLevel: 1,
+        maxLevel: 5,
+      },
     ],
   },
   {
-    id: '3',
-    name: 'Zofia',
-    surname: 'Wiśniewska',
-    section: 'Marketing',
-    role: 'Członek',
+    id: "3",
+    name: "Zofia",
+    surname: "Wiśniewska",
+    section: "Marketing",
+    role: "Członek",
+    status: "active",
     badges: [
-      { id: 'b1', name: 'Campaign Pro', iconName: 'trophy', tone: 'yellow', currentSteps: 3, maxSteps: 5 },
-      { id: 'b2', name: 'Social Star', iconName: 'star', tone: 'blue', currentSteps: 3, maxSteps: 5 },
-      { id: 'b3', name: 'Brand Love', iconName: 'heart', tone: 'pink', currentSteps: 3, maxSteps: 5 },
-      { id: 'b4', name: 'Viral', iconName: 'zap', tone: 'green', currentSteps: 4, maxSteps: 5 },
-      { id: 'b5', name: 'Web Content', iconName: 'code', tone: 'blue-light', currentSteps: 2, maxSteps: 5 },
-      { id: 'b6', name: 'Audio', iconName: 'music', tone: 'pink', currentSteps: 3, maxSteps: 5 },
+      {
+        id: "b1",
+        name: "Campaign Pro",
+        color: "yellow",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
+      {
+        id: "b2",
+        name: "Social Star",
+        color: "blue",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
+      {
+        id: "b3",
+        name: "Brand Love",
+        color: "development",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
+      {
+        id: "b4",
+        name: "Viral",
+        color: "green",
+        svgUrl: "/static/svg/badge/4.svg",
+        currentLevel: 4,
+        maxLevel: 5,
+      },
+      {
+        id: "b5",
+        name: "Web Content",
+        color: "action",
+        svgUrl: "/static/svg/badge/2.svg",
+        currentLevel: 2,
+        maxLevel: 5,
+      },
+      {
+        id: "b6",
+        name: "Audio",
+        color: "marketing",
+        svgUrl: "/static/svg/badge/3.svg",
+        currentLevel: 3,
+        maxLevel: 5,
+      },
     ],
   },
 ];
 
 export default function HomePage() {
-  const leaderboardState = useLeaderboard(MOCK_USERS);
-
   return (
     <main className="px-4 py-10">
-      <Leaderboard {...leaderboardState} />
+      <Leaderboard initialUsers={FALLBACK_USERS} />
     </main>
   );
 }

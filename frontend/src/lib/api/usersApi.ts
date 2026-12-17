@@ -1,75 +1,85 @@
-import type { BadgeIconName, BadgeTone, SectionType, UserProfile } from '@/types';
+import type {
+  ApiLeaderboardBadge,
+  ApiLeaderboardUser,
+  SectionType,
+  UserBadge,
+  UserProfile,
+} from "@/types";
 
-interface ApiUserBadgeDto {
-  id: string;
-  name: string;
-  color: string;
-  svgPath: string;
-  currentSteps: number;
-  maxSteps: number;
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
 }
 
-interface ApiUserSummaryDto {
-  id: string;
-  name: string;
-  surname: string;
-  section: string;
-  role: string;
-  status: string;
-  badges: ApiUserBadgeDto[];
+function isApiLeaderboardBadge(value: unknown): value is ApiLeaderboardBadge {
+  if (!isRecord(value)) return false;
+
+  return (
+    typeof value.id === "string" &&
+    typeof value.name === "string" &&
+    typeof value.color === "string" &&
+    typeof value.assets_url === "string" &&
+    typeof value.current_level === "number" &&
+    typeof value.max_level === "number"
+  );
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api';
+function isApiLeaderboardUser(value: unknown): value is ApiLeaderboardUser {
+  if (!isRecord(value)) return false;
+
+  return (
+    typeof value.id === "string" &&
+    typeof value.name === "string" &&
+    typeof value.surname === "string" &&
+    typeof value.section === "string" &&
+    typeof value.role === "string" &&
+    typeof value.status === "string" &&
+    Array.isArray(value.badges) &&
+    value.badges.every(isApiLeaderboardBadge)
+  );
+}
 
 function mapSection(rawSection: string): SectionType {
-  const normalized = rawSection.trim().toLowerCase();
-  if (normalized === 'management') return 'Management';
-  if (normalized === 'marketing') return 'Marketing';
-  return 'Development';
+  const normalizedSection = rawSection.trim().toLowerCase();
+  if (normalizedSection === "management") return "Management";
+  if (normalizedSection === "marketing") return "Marketing";
+  return "Development";
 }
 
-function mapBadgeTone(hexColor: string): BadgeTone {
-  const normalized = hexColor.trim().toUpperCase();
-  if (normalized === '#57CBFF') return 'blue-light';
-  if (normalized === '#E74639' || normalized === '#EA4335' || normalized === '#C52A28') return 'red';
-  if (normalized === '#FF7DB0') return 'pink';
-  if (normalized === '#FBBC04' || normalized === '#FFD527') return 'yellow';
-  if (normalized === '#34A853' || normalized === '#5CDE6D' || normalized === '#25824B') return 'green';
-  return 'blue';
+function buildBadgeSvgUrl(assetsUrl: string, currentLevel: number): string {
+  const normalizedBaseUrl = assetsUrl.endsWith("/")
+    ? assetsUrl
+    : `${assetsUrl}/`;
+  return `${normalizedBaseUrl}${currentLevel}.svg`;
 }
 
-function mapBadgeIcon(svgPath: string): BadgeIconName {
-  const normalized = svgPath.toLowerCase();
-  if (normalized.includes('star')) return 'star';
-  if (normalized.includes('crown')) return 'crown';
-  if (normalized.includes('zap') || normalized.includes('bolt')) return 'zap';
-  if (normalized.includes('code') || normalized.includes('dev')) return 'code';
-  if (normalized.includes('heart')) return 'heart';
-  if (normalized.includes('music')) return 'music';
-  return 'trophy';
-}
-
-function mapApiUserToProfile(dto: ApiUserSummaryDto): UserProfile {
+function mapLeaderboardBadge(badgeDto: ApiLeaderboardBadge): UserBadge {
   return {
-    id: dto.id,
-    name: dto.name,
-    surname: dto.surname,
-    section: mapSection(dto.section),
-    role: dto.role,
-    badges: dto.badges.map((badge) => ({
-      id: badge.id,
-      name: badge.name,
-      iconName: mapBadgeIcon(badge.svgPath),
-      tone: mapBadgeTone(badge.color),
-      currentSteps: badge.currentSteps,
-      maxSteps: badge.maxSteps,
-    })),
+    id: badgeDto.id,
+    name: badgeDto.name,
+    color: badgeDto.color,
+    svgUrl: buildBadgeSvgUrl(badgeDto.assets_url, badgeDto.current_level),
+    currentLevel: badgeDto.current_level,
+    maxLevel: badgeDto.max_level,
+  };
+}
+
+function mapLeaderboardUser(userDto: ApiLeaderboardUser): UserProfile {
+  return {
+    id: userDto.id,
+    name: userDto.name,
+    surname: userDto.surname,
+    section: mapSection(userDto.section),
+    role: userDto.role,
+    status: userDto.status,
+    badges: userDto.badges.map(mapLeaderboardBadge),
   };
 }
 
 export async function fetchLeaderboardUsers(): Promise<UserProfile[]> {
-  const response = await fetch(`${API_BASE_URL}/users`, {
-    cache: 'no-store',
+  const response = await fetch(`${API_BASE_URL}/leaderboards/list`, {
+    cache: "no-store", //why caching disabled?
   });
 
   if (!response.ok) {
@@ -81,5 +91,5 @@ export async function fetchLeaderboardUsers(): Promise<UserProfile[]> {
     return [];
   }
 
-  return (data as ApiUserSummaryDto[]).map(mapApiUserToProfile);
+  return data.filter(isApiLeaderboardUser).map(mapLeaderboardUser);
 }

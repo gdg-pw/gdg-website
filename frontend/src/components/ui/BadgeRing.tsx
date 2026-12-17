@@ -1,54 +1,82 @@
-import type React from 'react';
-import { Code } from 'pixelarticons/react/Code';
-import { Crown } from 'pixelarticons/react/Crown';
-import { Heart } from 'pixelarticons/react/Heart';
-import { Music } from 'pixelarticons/react/Music';
-import { Star } from 'pixelarticons/react/Star';
-import { Trophy } from 'pixelarticons/react/Trophy';
-import { Zap } from 'pixelarticons/react/Zap';
-import type { BadgeIconName, BadgeTone } from '@/types';
-import { BADGE_STROKE_CLASSES, BADGE_TEXT_CLASSES } from '@/lib/utils/leaderboardUtils';
+import { cn } from "@/lib/utils";
 
 interface BadgeRingProps {
   name: string;
-  iconName?: BadgeIconName;
-  tone?: BadgeTone;
+  color: string;
+  svgUrl: string;
   currentLevel: number;
   maxLevel: number;
+  animated?: boolean;
 }
-
-const BADGE_ICONS: Record<BadgeIconName, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
-  trophy: Trophy,
-  star: Star,
-  crown: Crown,
-  zap: Zap,
-  code: Code,
-  heart: Heart,
-  music: Music,
-};
 
 const RING_SIZE_PX = 36;
 const STROKE_WIDTH_PX = 3;
 const SEGMENT_GAP_PX = 3;
 
+const COLOR_TOKEN_TO_STROKE_CLASS: Record<string, string> = {
+  blue: "stroke-logo-blue",
+  red: "stroke-logo-red",
+  yellow: "stroke-logo-yellow",
+  green: "stroke-logo-green",
+  development: "stroke-section-development",
+  marketing: "stroke-section-marketing",
+  management: "stroke-section-management",
+  action: "stroke-action",
+};
+
+function resolveStrokeClass(rawColor: string): string {
+  const normalized = rawColor.trim().toLowerCase();
+  if (normalized in COLOR_TOKEN_TO_STROKE_CLASS) {
+    return COLOR_TOKEN_TO_STROKE_CLASS[normalized];
+  }
+  if (normalized.includes("4285f4") || normalized.includes("2359c5")) {
+    //normalized?
+    return "stroke-logo-blue";
+  }
+  if (normalized.includes("e74639") || normalized.includes("c52a28")) {
+    return "stroke-logo-red";
+  }
+  if (
+    normalized.includes("fbbc04") ||
+    normalized.includes("e69100") ||
+    normalized.includes("ffd527")
+  ) {
+    return "stroke-logo-yellow";
+  }
+  if (
+    normalized.includes("34a853") ||
+    normalized.includes("25824b") ||
+    normalized.includes("5cde6d")
+  ) {
+    return "stroke-logo-green";
+  }
+  return "stroke-action";
+}
+
 export function BadgeRing({
   name,
-  iconName = 'trophy',
-  tone = 'blue',
+  color,
+  svgUrl,
   currentLevel,
   maxLevel,
+  animated = false,
 }: BadgeRingProps) {
   const radiusPx = (RING_SIZE_PX - STROKE_WIDTH_PX) / 2;
   const circumferencePx = 2 * Math.PI * radiusPx;
   const gapPx = maxLevel > 1 ? SEGMENT_GAP_PX : 0;
-  const segmentLengthPx = Math.max(0, (circumferencePx - gapPx * maxLevel) / maxLevel);
-
-  const IconComponent = BADGE_ICONS[iconName] || Trophy;
+  const segmentLengthPx = Math.max(
+    0,
+    (circumferencePx - gapPx * maxLevel) / maxLevel,
+  );
+  const completedStrokeClass = resolveStrokeClass(color);
 
   return (
     <div
       title={`${name} - poziom ${currentLevel}/${maxLevel}`}
-      className="relative inline-flex size-9 shrink-0 items-center justify-center transition-transform duration-150 hover:scale-110"
+      className={cn(
+        "relative inline-flex size-9 shrink-0 items-center justify-center transition-transform duration-150 hover:scale-110",
+        animated && "animate-pulse",
+      )}
     >
       <svg
         viewBox={`0 0 ${RING_SIZE_PX} ${RING_SIZE_PX}`}
@@ -69,14 +97,16 @@ export function BadgeRing({
               strokeDasharray={`${segmentLengthPx} ${circumferencePx - segmentLengthPx}`}
               strokeDashoffset={-offsetPx}
               strokeLinecap="butt"
-              className={isCompleted ? BADGE_STROKE_CLASSES[tone] : 'stroke-gdg-surface'}
+              className={isCompleted ? completedStrokeClass : "stroke-muted"}
             />
           );
         })}
       </svg>
 
       <div className="absolute inset-0 flex items-center justify-center">
-        <IconComponent className={`size-4 ${BADGE_TEXT_CLASSES[tone]}`} />
+        {/* static export serves dynamic badge svgs directly without next image optimization */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={svgUrl} alt={name} className="size-4 object-contain" />
       </div>
     </div>
   );

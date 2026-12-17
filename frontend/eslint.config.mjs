@@ -22,13 +22,13 @@ const eslintConfig = defineConfig([
         {
           restrict: [
             {
-              // bg-[#fff], text-[rgb(0_0_0)], border-[var(--gdg-blue-700)]
+              // bg-[#fff], text-[rgb(0_0_0)], border-[var(--action-700)]
               pattern: "\\[(?:#|rgba?\\(|hsla?\\(|oklch\\(|var\\()",
               message:
                 "Arbitrary color values are not allowed. Use a token from globals.css.",
             },
             {
-              // bg-(--gdg-blue-700), the Tailwind v4 shorthand for var()
+              // bg-(--action-700), the Tailwind v4 shorthand for var()
               pattern: "-\\(--",
               message:
                 "CSS variables in classes are not allowed. Use a token from globals.css.",

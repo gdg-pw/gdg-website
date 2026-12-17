@@ -1,107 +1,34 @@
 import type {
-  Badge,
-  BadgeTone,
   RankedUser,
   SectionFilter,
   SectionType,
   SortMode,
+  UserBadge,
   UserProfile,
-} from '@/types';
-
-const MIN_SEARCH_CHARACTERS = 2;
+} from "@/types";
 
 export const SECTION_DOT_CLASSES: Record<SectionType, string> = {
-  Management: 'bg-gdg-blue',
-  Development: 'bg-gdg-red',
-  Marketing: 'bg-gdg-yellow',
+  Management: "bg-section-management",
+  Development: "bg-section-development",
+  Marketing: "bg-section-marketing",
 };
 
-export const BADGE_TEXT_CLASSES: Record<BadgeTone, string> = {
-  blue: 'text-gdg-blue',
-  'blue-light': 'text-gdg-blue-light',
-  red: 'text-gdg-red',
-  pink: 'text-gdg-pink',
-  yellow: 'text-gdg-yellow',
-  green: 'text-gdg-green',
-};
-
-export const BADGE_STROKE_CLASSES: Record<BadgeTone, string> = {
-  blue: 'stroke-gdg-blue',
-  'blue-light': 'stroke-gdg-blue-light',
-  red: 'stroke-gdg-red',
-  pink: 'stroke-gdg-pink',
-  yellow: 'stroke-gdg-yellow',
-  green: 'stroke-gdg-green',
-};
-
-export function getInitials(firstName: string, lastName: string): string {
-  return `${firstName.charAt(0)} ${lastName.charAt(0)}`.toUpperCase();
+export function getInitials(name: string, surname: string): string {
+  const firstInitial = name.trim().charAt(0).toUpperCase();
+  const lastInitial = surname.trim().charAt(0).toUpperCase();
+  return `${firstInitial}${lastInitial}`.trim();
 }
 
-export function getSectionCounts(users: UserProfile[]): Record<SectionFilter, number> {
-  return {
-    Wszystkie: users.length,
-    Management: users.filter((user) => user.section === 'Management').length,
-    Development: users.filter((user) => user.section === 'Development').length,
-    Marketing: users.filter((user) => user.section === 'Marketing').length,
-  };
-}
-
-export function filterAndSortUsers(
-  users: UserProfile[],
-  section: SectionFilter,
-  searchQuery: string,
-  sortMode: SortMode
-): RankedUser[] {
-  const sectionUsers =
-    section === 'Wszystkie'
-      ? users
-      : users.filter((user) => user.section === section);
-
-  // backend returns users ordered by calculated ranking position
-  const rankedUsers: RankedUser[] = sectionUsers.map((user, index) => ({
-    user,
-    rank: index + 1,
-  }));
-
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredUsers =
-    normalizedQuery.length >= MIN_SEARCH_CHARACTERS
-      ? rankedUsers.filter(({ user }) => {
-          const fullName = `${user.name} ${user.surname}`.toLowerCase();
-          return (
-            user.name.toLowerCase().includes(normalizedQuery) ||
-            user.surname.toLowerCase().includes(normalizedQuery) ||
-            fullName.includes(normalizedQuery)
-          );
-        })
-      : rankedUsers;
-
-  return [...filteredUsers].sort((firstEntry, secondEntry) => {
-    switch (sortMode) {
-      case 'rank-asc':
-        return firstEntry.rank - secondEntry.rank;
-      case 'rank-desc':
-        return secondEntry.rank - firstEntry.rank;
-      case 'alpha-asc':
-        return `${firstEntry.user.name} ${firstEntry.user.surname}`.localeCompare(
-          `${secondEntry.user.name} ${secondEntry.user.surname}`,
-          'pl'
-        );
-      case 'alpha-desc':
-        return `${secondEntry.user.name} ${secondEntry.user.surname}`.localeCompare(
-          `${firstEntry.user.name} ${firstEntry.user.surname}`,
-          'pl'
-        );
-    }
-  });
+export function calculateUserXp(badges: UserBadge[]): number {
+  //temporary algorithm for calculating position: summing levels of badges
+  return badges.reduce((totalXp, badge) => totalXp + badge.currentLevel, 0);
 }
 
 export function splitBadges(
-  badges: Badge[],
+  badges: UserBadge[],
   maxVisibleCount: number,
-  isExpanded: boolean
-): { visibleBadges: Badge[]; hiddenCount: number } {
+  isExpanded: boolean,
+): { visibleBadges: UserBadge[]; hiddenCount: number } {
   if (isExpanded || badges.length <= maxVisibleCount) {
     return {
       visibleBadges: badges,
@@ -113,4 +40,60 @@ export function splitBadges(
     visibleBadges: badges.slice(0, maxVisibleCount),
     hiddenCount: badges.length - maxVisibleCount,
   };
+}
+
+export function getSectionCounts(
+  users: UserProfile[],
+): Record<SectionFilter, number> {
+  const counts: Record<SectionFilter, number> = {
+    Wszystkie: users.length,
+    Management: 0,
+    Development: 0,
+    Marketing: 0,
+  };
+
+  for (const user of users) {
+    counts[user.section] += 1;
+  }
+
+  return counts;
+}
+
+export function rankUsers(users: UserProfile[]): RankedUser[] {
+  return [...users]
+    .map((user) => ({
+      user,
+      totalXp: calculateUserXp(user.badges),
+      rank: 0,
+    }))
+    .sort((firstEntry, secondEntry) => secondEntry.totalXp - firstEntry.totalXp)
+    .map((entry, index) => ({
+      ...entry,
+      rank: index + 1,
+    }));
+}
+
+export function sortRankedUsers(
+  rankedUsers: RankedUser[],
+  sortMode: SortMode,
+): RankedUser[] {
+  return [...rankedUsers].sort((firstEntry, secondEntry) => {
+    switch (sortMode) {
+      case "rank-desc":
+        return secondEntry.rank - firstEntry.rank;
+      case "alpha-asc":
+        return `${firstEntry.user.name} ${firstEntry.user.surname}`.localeCompare(
+          `${secondEntry.user.name} ${secondEntry.user.surname}`,
+          "pl",
+        );
+      case "alpha-desc":
+        return `${secondEntry.user.name} ${secondEntry.user.surname}`.localeCompare(
+          `${firstEntry.user.name} ${firstEntry.user.surname}`,
+          "pl",
+        );
+      case "rank-asc":
+      default:
+        return firstEntry.rank - secondEntry.rank;
+    }
+  });
 }
