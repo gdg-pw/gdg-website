@@ -7,6 +7,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Table(name = "profiles")
@@ -15,37 +16,35 @@ public class Profile {
     @Id
     @Getter
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private UUID id;
 
     @Setter
     @Getter
     @Column(nullable = false)
     private String name;
 
-    @Setter
-    @Getter
-    private String surname;
-
-    @Setter
-    @Getter
     @Column(nullable = false)
     private String section;
 
-    @Setter
-    @Getter
-    @Column(nullable = false)
-    private String role;
+    public Section getSection() {
+        return Section.valueOf(this.section);
+    }
+
+    public void setSection(Section section) {
+        this.section = section.value;
+    }
 
     @Setter
     @Getter
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String status;
 
     @Setter
     @Getter
-    private String bio;
+    @Column(nullable = true)
+    private String biography;
 
-    @Column(name = "join_date")
+    @Column(name = "join_date", nullable = false)
     @Getter
     private LocalDate joinDate;
 
@@ -55,13 +54,11 @@ public class Profile {
 
     protected Profile() {}
 
-    public Profile(String name, String surname, String section, String role, String status, String bio) {
+    public Profile(String name, String surname, Section section, String role, String status, String biography) {
         this.name = name;
-        this.surname = surname;
-        this.section = section;
-        this.role = role;
+        this.section = section.value;
         this.status = status;
-        this.bio = bio;
+        this.biography = biography;
         this.joinDate = LocalDate.now();
     }
 }

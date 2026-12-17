@@ -14,6 +14,7 @@ public class ProfileBadge {
 
     @EmbeddedId
     @Getter
+    @Column(nullable = false)
     private ProfileBadgeId id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -30,15 +31,17 @@ public class ProfileBadge {
     @Setter
     private Badge badge;
 
-    @Column(name = "cur_steps", nullable = false)
+    @Column(name = "cur_steps")
     @Getter
     @Setter
     private int currentSteps;
 
     @Getter
+    @Column(nullable = false)
     private LocalDate createdAt;
 
     @Getter
+    @Column(nullable = false)
     private LocalDate updatedAt;
 
     protected ProfileBadge() {}

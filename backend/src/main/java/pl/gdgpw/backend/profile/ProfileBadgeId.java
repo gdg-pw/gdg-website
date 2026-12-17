@@ -9,17 +9,17 @@ import java.util.UUID;
 @Embeddable
 public class ProfileBadgeId implements Serializable {
 
-    private int profileId;
+    private UUID profileId;
     private int badgeId;
 
     protected ProfileBadgeId() {}
 
-    public ProfileBadgeId(int profileId, int badgeId) {
+    public ProfileBadgeId(UUID profileId, int badgeId) {
         this.profileId = profileId;
         this.badgeId = badgeId;
     }
 
-    public int getProfileId() {return profileId;}
+    public UUID getProfileId() {return profileId;}
     public int getBadgeId() {return badgeId;}
 
     @Override

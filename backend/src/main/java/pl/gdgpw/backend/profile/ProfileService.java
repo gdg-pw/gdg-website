@@ -5,7 +5,6 @@ import pl.gdgpw.backend.badge.Badge;
 import pl.gdgpw.backend.common.NotFoundException;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class ProfileService {
@@ -32,11 +31,9 @@ public class ProfileService {
         return new ProfileDto(
                 profile.getId(),
                 profile.getName(),
-                profile.getSurname(),
                 profile.getSection(),
-                profile.getRole(),
                 profile.getStatus(),
-                profile.getBio(),
+                profile.getBiography(),
                 profile.getJoinDate(),
                 toProfileBadgeDtos(profile)
         );
@@ -80,9 +77,7 @@ public class ProfileService {
         return new ProfileShortDto(
                 profile.getId(),
                 profile.getName(),
-                profile.getSurname(),
                 profile.getSection(),
-                profile.getRole(),
                 profile.getStatus(),
                 toProfileBadgeDtos(profile)
         );
