@@ -3,19 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
-
-const elements = [
-  { name: "Ranking", href: "/ranking" },
-  { name: "Odznaki", href: "/odznaki" },
-  { name: "Ludzie", href: "/ludzie" },
-];
+import { navItems } from "./nav-items";
 
 export default function Nav() {
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
   const underlineRef = useRef<HTMLSpanElement>(null);
 
-  const activeHref = elements.find(
+  const activeHref = navItems.find(
     ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
   )?.href;
 
@@ -65,7 +60,7 @@ export default function Nav() {
       aria-label="Główna nawigacja"
       className="relative flex w-fit gap-6 font-pixel text-xl"
     >
-      {elements.map(({ name, href }) => (
+      {navItems.map(({ name, href }) => (
         <Link
           key={href}
           href={href}

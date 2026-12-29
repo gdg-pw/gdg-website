@@ -1,7 +1,7 @@
 export const navItems = [
   { name: "Ranking", href: "/ranking" },
-  { name: "Odznaki", href: "/odznaki" },
-  { name: "Ludzie", href: "/ludzie" },
+  { name: "Badges", href: "/badges" },
+  { name: "People", href: "/people" },
 ];
 
 export function getActiveHref(pathname: string) {
